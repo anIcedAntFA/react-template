@@ -1,0 +1,47 @@
+{
+  "name": "react-template",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Modern React template with CLI for GitHub distribution",
+  "scripts": {
+    "dev": "pnpm --filter template dev",
+    "build": "pnpm --filter template build",
+    "build:cli": "pnpm --filter cli build",
+    "build:all": "pnpm -r build",
+    "test": "pnpm -r test",
+    "test:cli": "pnpm --filter cli test",
+    "test:template": "pnpm --filter template test",
+    "lint": "pnpm -r format-and-lint",
+    "format-and-lint": "biome check --write --unsafe",
+    "check-types": "pnpm -r check-types",
+    "check-circular": "pnpm --filter template check-circular",
+    "preview": "pnpm --filter template preview",
+    "chakra:eject": "pnpm --filter template chakra:eject",
+    "chakra:typegen": "pnpm --filter template chakra:typegen",
+    "chakra:analyze": "pnpm --filter template chakra:analyze",
+    "chakra:snippet:add": "pnpm --filter template chakra:snippet:add",
+    "cli:local": "pnpm --filter cli build && node packages/cli/dist/index.js",
+    "prepare": "lefthook install",
+    "commit": "git-cz"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.2.2",
+    "@commitlint/cli": "^19.8.1",
+    "commitizen": "^4.3.1",
+    "commitlint-config-gitmoji": "^2.3.1",
+    "cz-git": "^1.12.0",
+    "glob": "^11.0.3",
+    "lefthook": "^1.12.3",
+    "validate-branch-name": "^1.3.2"
+  },
+  "validate-branch-name": {
+    "pattern": "^(master|main|develop){1}$|^(chore|docs|feat|fix|hotfix|perf|refactor|release|test)/.+$",
+    "errorMsg": "Branch name is invalid, please rename your current branch"
+  },
+  "config": {
+    "commitizen": {
+      "path": "node_modules/cz-git"
+    }
+  }
+}

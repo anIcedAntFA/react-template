@@ -1,0 +1,57 @@
+{
+  "name": "create-modern-react-app",
+  "version": "1.0.0",
+  "description": "Interactive CLI for creating React applications from template",
+  "main": "dist/index.js",
+  "bin": {
+    "create-modern-react-app": "dist/index.js"
+  },
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "test": "vitest",
+    "test:npm": "npm run test -- --reporter=verbose --run --testNamePattern=\"npm\"",
+    "test:yarn": "npm run test -- --reporter=verbose --run --testNamePattern=\"yarn\"",
+    "test:pnpm": "npm run test -- --reporter=verbose --run --testNamePattern=\"pnpm\"",
+    "test:bun": "npm run test -- --reporter=verbose --run --testNamePattern=\"bun\"",
+    "test:variant:minimal": "npm run test -- --reporter=verbose --run --testNamePattern=\"minimal\"",
+    "test:variant:default": "npm run test -- --reporter=verbose --run --testNamePattern=\"default\"",
+    "test:variant:enterprise": "npm run test -- --reporter=verbose --run --testNamePattern=\"enterprise\"",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "react",
+    "template",
+    "cli",
+    "vite",
+    "typescript",
+    "chakra-ui",
+    "modern"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "commander": "^12.1.0",
+    "inquirer": "^12.0.0",
+    "chalk": "^5.3.0",
+    "ora": "^8.1.1",
+    "fs-extra": "^11.2.0",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/fs-extra": "^11.0.4",
+    "@types/inquirer": "^9.0.7",
+    "@types/node": "^20.17.6",
+    "typescript": "^5.8.3",
+    "vitest": "^3.2.4"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "files": [
+    "dist",
+    "templates",
+    "README.md"
+  ]
+}

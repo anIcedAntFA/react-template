@@ -1,0 +1,98 @@
+# Lefthook configuration for modern React template
+# https://github.com/evilmartians/lefthook
+
+pre-commit:
+  # Run in parallel for faster execution
+  parallel: true
+
+  commands:
+    # Format and lint with Biome (unified tool)
+    format-and-lint:
+      glob: "*.{js,jsx,ts,tsx,json,md,mjs}"
+      run: bun format-and-lint
+      stage_fixed: true
+
+    # Type checking with TypeScript
+    type-check:
+      glob: "*.{ts,tsx}"
+      run: bun check-types
+
+    # Check for circular dependencies
+    circular-deps:
+      glob: "*.{ts,tsx}"
+      run: bun check-circular
+
+    # Run tests related to changed files (faster than full suite)
+    test-related:
+      glob: "*.{ts,tsx}"
+      run: bun test --bail=1 --run
+
+    # Validate branch name pattern
+    branch-name:
+      run: bunx validate-branch-name
+
+pre-push:
+  # Run comprehensive checks before pushing
+  parallel: false
+
+  commands:
+    # Final type check
+    type-check-final:
+      run: bun check-types
+
+    # Full test suite with coverage (ensure everything works)
+    test-coverage:
+      run: bun test:coverage
+
+    # Build check to ensure production readiness
+    build-check:
+      run: bun build
+
+    # Final circular dependency check
+    circular-deps-final:
+      run: bun check-circular
+
+commit-msg:
+  commands:
+    # Validate commit message with commitlint + gitmoji
+    commitlint:
+      run: bunx --bun commitlint --edit {1}
+
+post-checkout:
+  commands:
+    # Install dependencies if package files changed
+    deps-install:
+      files: git diff --name-only HEAD@{1} HEAD
+      glob: "{package.json,bun.lockb,package-lock.json}"
+      run: bun install --frozen-lockfile
+
+post-merge:
+  commands:
+    # Install dependencies after merge if needed
+    deps-install:
+      files: git diff --name-only HEAD@{1} HEAD
+      glob: "{package.json,bun.lockb,package-lock.json}"
+      run: bun install --frozen-lockfile
+
+    # Clean cache if build configs changed
+    clean-cache:
+      files: git diff --name-only HEAD@{1} HEAD
+      glob: "{vite.config.*,tsconfig.*,biome.jsonc,.node-version}"
+      run: bun clean
+
+# Skip hooks configuration
+skip_output:
+  - meta
+  - summary
+
+# Execution settings
+output:
+  - execution_out
+  - execution_info
+  - skips
+
+# Color output
+colors: true
+
+# Extend timeout for slow operations
+timeout: 60
