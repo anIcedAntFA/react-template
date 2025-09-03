@@ -465,7 +465,7 @@
 
     "@tanstack/devtools-ui": ["@tanstack/devtools-ui@0.3.3", "", { "dependencies": { "clsx": "^2.1.1", "goober": "^2.1.16", "solid-js": "^1.9.7" } }, "sha512-r2SrDaKCKZiNPqrLgujIn0OCpKrCj6PLtP7RbEuBoqcu8h+QU+mXe7SBlKP9sT3ixhqDWyANx13RKxlUxscf8w=="],
 
-    "@tanstack/devtools-vite": ["@tanstack/devtools-vite@0.2.10", "", { "dependencies": { "@babel/core": "^7.28.3", "@babel/generator": "^7.28.3", "@babel/parser": "^7.28.3", "@babel/traverse": "^7.28.3", "@babel/types": "^7.28.2", "@tanstack/devtools-event-bus": "0.3.1", "chalk": "^5.6.0" }, "peerDependencies": { "vite": "^7.0.0" } }, "sha512-L4eBhW+8ISIJy9arevZVnxFAtXrRHLGrOzA5IoxahvQhnXLfzfBgffSKyRNfvDwGaJtMIGEu3ZWJPKFs2isdRA=="],
+    "@tanstack/devtools-vite": ["@tanstack/devtools-vite@0.2.11", "", { "dependencies": { "@babel/core": "^7.28.3", "@babel/generator": "^7.28.3", "@babel/parser": "^7.28.3", "@babel/traverse": "^7.28.3", "@babel/types": "^7.28.2", "@tanstack/devtools-event-bus": "0.3.1", "chalk": "^5.6.0" }, "peerDependencies": { "vite": "^7.0.0" } }, "sha512-Z4GeI2ZFEQQMzd0IftIavQEBxbYX0B5pg/YgvODsc9zpQ1XT71dC+4P60g0fQM3lgNhxak6BH0SkI9PDcPmCSg=="],
 
     "@tanstack/history": ["@tanstack/history@1.131.2", "", {}, "sha512-cs1WKawpXIe+vSTeiZUuSBy8JFjEuDgdMKZFRLKwQysKo8y2q6Q1HvS74Yw+m5IhOW1nTZooa6rlgdfXcgFAaw=="],
 
@@ -747,7 +747,7 @@
 
     "bare-events": ["bare-events@2.6.1", "", {}, "sha512-AuTJkq9XmE6Vk0FJVNq5QxETrSA/vKHarWVBG5l/JbdCL1prJemiyJqUS0jrlXO0MftuPq4m3YVYhoNc5+aE/g=="],
 
-    "bare-fs": ["bare-fs@4.2.2", "", { "dependencies": { "bare-events": "^2.5.4", "bare-path": "^3.0.0", "bare-stream": "^2.6.4" }, "peerDependencies": { "bare-buffer": "*" }, "optionalPeers": ["bare-buffer"] }, "sha512-5vn+bdnlCYMwETIm1FqQXDP6TYPbxr2uJd88ve40kr4oPbiTZJVrTNzqA3/4sfWZeWKuQR/RkboBt7qEEDtfMA=="],
+    "bare-fs": ["bare-fs@4.2.3", "", { "dependencies": { "bare-events": "^2.5.4", "bare-path": "^3.0.0", "bare-stream": "^2.6.4" }, "peerDependencies": { "bare-buffer": "*" }, "optionalPeers": ["bare-buffer"] }, "sha512-1aGs5pRVLToMQ79elP+7cc0u0s/wXAzfBv/7hDloT7WFggLqECCas5qqPky7WHCFdsBH5WDq6sD4fAoz5sJbtA=="],
 
     "bare-os": ["bare-os@3.6.2", "", {}, "sha512-T+V1+1srU2qYNBmJCXZkUY5vQ0B4FSlL3QDROnKQYOqeiQR8UbjNHlPa+TIbM4cuidiN9GaTaOZgSEgsvPbh5A=="],
 
